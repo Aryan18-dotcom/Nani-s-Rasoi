@@ -24,7 +24,7 @@ export default function OpengraphImage() {
         <div style={{ width: 120, height: 120, borderRadius: 60, background: "#B87555", display: "flex" }} />
         <div style={{ fontSize: 96, fontWeight: 700, color: "#9A5E43", marginTop: 8 }}>{config.business.name}</div>
         <div style={{ fontSize: 38, marginTop: 16 }}>{config.business.tagline}</div>
-        <div style={{ fontSize: 28, marginTop: 28, color: "#7F8167" }}>
+        <div style={{ display: "flex", fontSize: 28, marginTop: 28, color: "#7F8167" }}>
           Homemade sweets &amp; tiffin · {config.location.area}, {config.location.city}
         </div>
       </div>
