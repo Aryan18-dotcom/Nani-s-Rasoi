@@ -1,0 +1,267 @@
+{
+  "business": {
+    "name": "Nani's Rasoi",
+    "owner": "Nirmal Pravin Lodaya",
+    "tagline": "A little taste of home, made with love.",
+    "hindiTagline": "नानी के हाथों का प्यार",
+    "description": "Homemade Indian sweets and vegetarian meals, lovingly prepared by Nirmal.",
+    "experience": {
+      "minimumYears": 12,
+      "maximumYears": 16,
+      "display": "Over 12 years of homemade cooking experience"
+    },
+    "speciality": "Homemade Besan Ladoo",
+    "establishedYear": null,
+    "fssaiNumber": ""
+  },
+  "contact": {
+    "phone": "+91 7506277191",
+    "whatsapp": "917506277191",
+    "additionalPhone": {
+      "name": "Chirag Lodaya",
+      "relationship": "Son of Nirmala Lodaya",
+      "phone": "+91 9819020842"
+    },
+    "email": "inquery@nanisrasoi.com",
+    "instagram": "nanisrasoi"
+  },
+  "location": {
+    "area": "Mulund West",
+    "city": "Mumbai",
+    "state": "Maharashtra",
+    "country": "India",
+    "pincode": "400080",
+    "fullAddress": "Anjali Building, beside Ratna Supermarket, Purushottam Kheraj Road (PK Road), Mulund West, Mumbai, Maharashtra 400080",
+    "googleMapsUrl": "https://share.google/o17KGmL4DVEqifhM4",
+    "showExactAddress": false,
+    "publicDescription": "Based in Mulund West, Mumbai"
+  },
+  "images": {
+    "hero": "https://i.pinimg.com/736x/30/bb/ae/30bbaeb0d325c0b34a81697c4f80fded.jpg",
+    "about": "https://i.pinimg.com/736x/d5/e6/35/d5e63505338ad94b23245f8b787778a7.jpg",
+    "heroAlt": "Homemade besan ladoos",
+    "aboutAlt": "Traditional homemade sweets"
+  },
+  "branding": {
+    "primaryColor": "#F5F0E6",
+    "secondaryColor": "#A3A58A",
+    "accentColor": "#B87555",
+    "textColor": "#40352D",
+    "backgroundColor": "#EAE1D3",
+    "fonts": {
+      "heading": "Playfair Display",
+      "body": "DM Sans",
+      "hindi": "Tiro Devanagari Hindi"
+    }
+  },
+  "products": {
+    "categories": ["Besan Ladoo", "Traditional Ladoo", "Homemade Sweets", "Festival Specials"],
+    "items": [
+      {
+        "id": "besan-ladoo",
+        "name": "Homemade Besan Ladoo",
+        "name_hi": "घर के बने बेसन लड्डू",
+        "name_gu": "ઘરે બનાવેલા બેસનના લાડુ",
+        "category": "Besan Ladoo",
+        "description": "Our signature homemade besan ladoos, prepared with care and traditional flavours.",
+        "image": "https://i.pinimg.com/736x/30/bb/ae/30bbaeb0d325c0b34a81697c4f80fded.jpg",
+        "imageAlt": "Homemade besan ladoos",
+        "featured": true,
+        "available": true,
+        "prices": { "250g": null, "500g": null, "1kg": null }
+      },
+      {
+        "id": "mohanthal",
+        "name": "Mohanthal",
+        "name_hi": "मोहनथाल",
+        "name_gu": "મોહનથાળ",
+        "category": "Traditional Ladoo",
+        "description": "A rich Gujarati gram-flour sweet, lovingly prepared for celebrations and sharing.",
+        "image": "https://i.pinimg.com/736x/35/9c/14/359c14c3ccac430d0ce0a71a16fafc34.jpg",
+        "imageAlt": "Homemade Mohanthal",
+        "featured": false,
+        "available": true,
+        "prices": { "250g": null, "500g": null, "1kg": null }
+      },
+      {
+        "id": "rava-ladoo",
+        "name": "Rava Ladoo",
+        "name_hi": "रवा लड्डू",
+        "name_gu": "રવાના લાડુ",
+        "category": "Traditional Ladoo",
+        "description": "A comforting traditional sweet made for sharing.",
+        "image": "https://i.pinimg.com/736x/41/99/28/419928dddd631071e23392c3e8ab9353.jpg",
+        "imageAlt": "Homemade rava ladoos",
+        "featured": false,
+        "available": true,
+        "prices": { "250g": null, "500g": null, "1kg": null }
+      },
+      {
+        "id": "coconut-ladoo",
+        "name": "Coconut Ladoo",
+        "name_hi": "नारियल लड्डू",
+        "name_gu": "નાળિયેરના લાડુ",
+        "category": "Homemade Sweets",
+        "description": "A lovely homemade sweet for family gatherings and festive occasions.",
+        "image": "https://i.pinimg.com/736x/a0/32/e4/a032e490fc5212909d8047074b5ae2df.jpg",
+        "imageAlt": "Coconut ladoos",
+        "featured": false,
+        "available": true,
+        "prices": { "250g": null, "500g": null, "1kg": null }
+      },
+      {
+        "id": "finiya-ladoo",
+        "name": "Finiya Ladoo (Kutch Special)",
+        "name_hi": "फीणिया लड्डू (कच्छ स्पेशल)",
+        "name_gu": "ફીણિયા લાડુ (કચ્છ સ્પેશિયલ)",
+        "category": "Festival Specials",
+        "description": "A Kutch special ladoo with a rich, traditional flavour.",
+        "image": "https://i.pinimg.com/736x/d5/e6/35/d5e63505338ad94b23245f8b787778a7.jpg",
+        "imageAlt": "Finiya ladoo, a Kutch special",
+        "featured": false,
+        "available": true,
+        "prices": { "250g": null, "500g": null, "1kg": null }
+      },
+      {
+        "id": "til-pindo",
+        "name": "Til Ladu / Pindo (Kutch Special)",
+        "name_hi": "तिल लड्डू / पिंडो (कच्छ स्पेशल)",
+        "name_gu": "તિલ લાડુ / પિંડો (કચ્છ સ્પેશિયલ)",
+        "category": "Festival Specials",
+        "description": "A Kutch special ladoo with a rich, traditional flavour.",
+        "image": "https://i.pinimg.com/736x/89/51/70/8951706cb546f7b217080a317a727f9f.jpg",
+        "imageAlt": "Til ladu / Pindo, a Kutch special",
+        "featured": false,
+        "available": true,
+        "prices": { "250g": null, "500g": null, "1kg": null }
+      }
+    ],
+    "note": "Starter catalogue examples only. Edit, remove or disable products to match the actual menu. Set prices as numbers (e.g. 250), leave null to show 'Ask price'."
+  },
+  "bulkOrders": {
+    "enabled": true,
+    "title": "Make Every Celebration Sweeter",
+    "occasions": [
+      "Weddings",
+      "Engagement Ceremonies",
+      "Birthdays",
+      "Pooja and Religious Functions",
+      "Festivals",
+      "Family Celebrations",
+      "Community Gatherings",
+      "Other Hindu Vegetarian Functions"
+    ],
+    "customQuantities": true,
+    "advanceEnquiry": true,
+    "pricing": "Custom quotation based on sweet selection and quantity",
+    "menuItems": [
+      {
+        "id": "pav-bhaji",
+        "name": "Pav Bhaji",
+        "description": "Mumbai-style spiced vegetable bhaji served with pav.",
+        "image": "https://i.pinimg.com/736x/33/9b/b9/339bb9d3758a6078c7f8a7db996b0854.jpg",
+        "imageAlt": "Mumbai-style pav bhaji"
+      },
+      {
+        "id": "vada-pav",
+        "name": "Vada Pav",
+        "description": "A Mumbai favourite with spiced potato vada and soft pav.",
+        "image": "https://i.pinimg.com/736x/b2/f5/ae/b2f5aee563003508e7fb19d47e1114cd.jpg",
+        "imageAlt": "Mumbai-style vada pav"
+      },
+      {
+        "id": "misal-pav",
+        "name": "Misal Pav",
+        "description": "Spicy Maharashtrian misal served with pav.",
+        "image": "https://i.pinimg.com/736x/e8/ad/c9/e8adc93fec4fe926d4f12854c0b7d87a.jpg",
+        "imageAlt": "Maharashtrian misal pav"
+      },
+      {
+        "id": "idli-chutney",
+        "name": "Idli Chutney",
+        "description": "Soft idlis served with a spicy chutney.",
+        "image": "https://i.pinimg.com/736x/31/17/79/3117798277633d30993e40fdb344e789.jpg",
+        "imageAlt": "Indian idli with chutney"
+      }
+    ]
+  },
+  "tiffin": {
+    "enabled": true,
+    "title": "Ghar Jaisa Khana, Har Din",
+    "description": "Freshly prepared homemade vegetarian meals, with the comfort of a home-cooked kitchen.",
+    "image": "https://i.pinimg.com/736x/88/4a/22/884a2244c606ce41ff53744f43c9f051.jpg",
+    "imageAlt": "Fresh homemade vegetarian tiffin",
+    "foodStyles": ["Jain Rasoi", "Gujarati Rasoi", "Vegetarian Rasoi"],
+    "defaultPricePerDay": 90,
+    "currency": "INR",
+    "menu": [
+      { "name": "Sabji", "name_hi": "सब्ज़ी", "name_gu": "શાક", "quantity": "1 serving", "editable": true },
+      { "name": "Roti", "name_hi": "रोटी", "name_gu": "રોટલી", "quantity": "5 pieces", "editable": true },
+      { "name": "Rice", "name_hi": "चावल", "name_gu": "ભાત", "quantity": "1 serving", "editable": true },
+      { "name": "Dal", "name_hi": "दाल", "name_gu": "દાળ", "quantity": "1 serving", "editable": true },
+      { "name": "Salad", "name_hi": "सलाद", "name_gu": "સલાડ", "quantity": "1 serving", "editable": true },
+      { "name": "Papad", "name_hi": "पापड़", "name_gu": "પાપડ", "quantity": "1 piece", "editable": true }
+    ],
+    "specials": [
+      {
+        "id": "white-dhokla",
+        "name": "White Dhokla (Idada)",
+        "name_hi": "सफेद ढोकला (इडदा)",
+        "name_gu": "સફેદ ઢોકળા (ઈડદા)",
+        "quantity": "250 g",
+        "image": "https://i.pinimg.com/736x/c7/e9/f6/c7e9f65be98df47cf9a268cb417bc49b.jpg",
+        "imageAlt": "White dhokla",
+        "includes": [],
+        "optional": [{ "key": "greenChutney" }, { "key": "lasunChutney" }],
+        "price": null
+      },
+      {
+        "id": "thepla-dahi",
+        "name": "Thepla with Dahi",
+        "name_hi": "दही के साथ थेपला",
+        "name_gu": "દહીં સાથે થેપલા",
+        "quantity": "3 pcs",
+        "image": "https://i.pinimg.com/736x/48/d9/d1/48d9d1b94dc07d09dee13288d56b8058.jpg",
+        "imageAlt": "Thepla served with dahi",
+        "includes": [{ "key": "amulDahi", "qty": "2" }, { "key": "achar", "qty": "1" }],
+        "optional": [{ "key": "greenChutney" }],
+        "price": null
+      }
+    ],
+    "plans": [],
+    "pricingNote": "Starting at ₹90 per day. Confirm current menu and price before ordering.",
+    "delivery": {
+      "enabled": true,
+      "charges": "Distance based",
+      "freeDelivery": false,
+      "pickupAvailable": true
+    }
+  },
+  "delivery": {
+    "sweets": {
+      "enabled": true,
+      "freeWithinKm": 5,
+      "chargesBeyondFreeDistance": "Distance based",
+      "freeDeliveryRadius": 5
+    },
+    "tiffin": {
+      "enabled": true,
+      "freeWithinKm": 0,
+      "chargesBeyondFreeDistance": "Distance based",
+      "pickupAvailable": true
+    }
+  },
+  "testimonials": [],
+  "socialLinks": {
+    "instagram": "",
+    "facebook": ""
+  },
+  "website": {
+    "url": "https://example.com",
+    "defaultLanguage": "en",
+    "supportedLanguages": ["en", "gu", "hi"],
+    "currency": "INR",
+    "seoTitle": "Nani's Rasoi | Homemade Sweets & Tiffin in Mulund West, Mumbai",
+    "seoDescription": "Discover homemade ladoos, traditional Indian sweets and Jain, Gujarati and vegetarian tiffin lovingly prepared by Nirmal in Mulund West, Mumbai."
+  }
+}
