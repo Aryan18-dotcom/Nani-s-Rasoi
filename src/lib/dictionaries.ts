@@ -16,8 +16,8 @@ export const en = {
   occasionsStrip: "Made for every celebration",
   about: {
     eyebrow: "About Nani",
-    title: "Meet Nirmal, everyone's Nani",
-    p1: "For over a decade, Nirmal Pravin Lodaya has been cooking from her home in Mumbai, and her besan ladoos have become a favourite in her neighbourhood and across the Jain community.",
+    title: "Meet Nirmala, everyone's Nani",
+    p1: "For over a decade, Nirmala Pravin Lodaya has been cooking from her home in Mumbai, and her besan ladoos have become a favourite in her neighbourhood and across the Jain community.",
     p2: "Every sweet and every tiffin is made the way it is made at home: with patience, pure ingredients and the kind of care that cannot be rushed.",
     p3: "What started as sweets for family and friends is now a kitchen that feeds weddings, poojas, festivals and everyday meals.",
     yearsLabel: "years of homemade cooking",

@@ -1,13 +1,13 @@
 {
   "business": {
     "name": "Nani's Rasoi",
-    "owner": "Nirmal Pravin Lodaya",
+    "owner": "Nirmala Pravin Lodaya",
     "tagline": "A little taste of home, made with love.",
     "hindiTagline": "नानी के हाथों का प्यार",
-    "description": "Homemade Indian sweets and vegetarian meals, lovingly prepared by Nirmal.",
+    "description": "Homemade Indian sweets and vegetarian meals, lovingly prepared by Nirmala.",
     "experience": {
-      "minimumYears": 12,
-      "maximumYears": 16,
+      "minimumYears": 25,
+      "maximumYears": 25,
       "display": "Over 12 years of homemade cooking experience"
     },
     "speciality": "Homemade Besan Ladoo",
@@ -15,11 +15,11 @@
     "fssaiNumber": ""
   },
   "contact": {
-    "phone": "+91 7506277191",
-    "whatsapp": "917506277191",
+    "phone": "+91 09820887191",
+    "whatsapp": "9109820887191",
     "additionalPhone": {
       "name": "Chirag Lodaya",
-      "relationship": "Son of Nirmala Lodaya",
+      "relationship": "Son of Nirmalaa Lodaya",
       "phone": "+91 9819020842"
     },
     "email": "inquery@nanisrasoi.com",
@@ -262,6 +262,6 @@
     "supportedLanguages": ["en", "gu", "hi"],
     "currency": "INR",
     "seoTitle": "Nani's Rasoi | Homemade Sweets & Tiffin in Mulund West, Mumbai",
-    "seoDescription": "Discover homemade ladoos, traditional Indian sweets and Jain, Gujarati and vegetarian tiffin lovingly prepared by Nirmal in Mulund West, Mumbai."
+    "seoDescription": "Discover homemade ladoos, traditional Indian sweets and Jain, Gujarati and vegetarian tiffin lovingly prepared by Nirmala in Mulund West, Mumbai."
   }
 }

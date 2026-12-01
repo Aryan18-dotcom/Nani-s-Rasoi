@@ -1,6 +1,6 @@
 # Nani's Rasoi
 
-Website for **Nani's Rasoi** (Nirmal Pravin Lodaya, Bhandup West, Mumbai): homemade ladoos and sweets, bulk/function orders, and daily tiffin. Next.js 14 (App Router) + TypeScript + Tailwind + Framer Motion.
+Website for **Nani's Rasoi** (Nirmala Pravin Lodaya, Bhandup West, Mumbai): homemade ladoos and sweets, bulk/function orders, and daily tiffin. Next.js 14 (App Router) + TypeScript + Tailwind + Framer Motion.
 
 ## Run it
 
