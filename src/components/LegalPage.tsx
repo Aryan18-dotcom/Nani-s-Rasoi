@@ -10,7 +10,7 @@ export function ContactBlock(): LegalSection {
     heading: "Contact us",
     body: [
       `${config.business.name} (owner: ${config.business.owner}), ${config.location.area}, ${config.location.city}, ${config.location.state} ${config.location.pincode}, ${config.location.country}.`,
-      `Phone / WhatsApp: ${config.contact.phone} · Additional contact: ${config.contact.additionalPhone.name} (${config.contact.additionalPhone.relationship}), ${config.contact.additionalPhone.phone}${config.contact.email ? ` · Email: ${config.contact.email}` : ""}`,
+      `For enquiries, use the WhatsApp link in the website footer.${config.contact.email ? ` Email: ${config.contact.email}` : ""}`,
     ],
   };
 }

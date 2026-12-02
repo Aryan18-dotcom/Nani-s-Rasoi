@@ -99,23 +99,23 @@ export default function Tiffin() {
           <div className="flex flex-col gap-6">
             <Reveal delay={0.1}>
               <h3 className="mb-4 text-2xl">{t.tiffin.specials}</h3>
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-2 gap-3 sm:gap-4">
                 {tf.specials.map((s) => (
                   <motion.div key={s.id} whileHover={{ y: -5 }} className="card overflow-hidden">
                     {s.image && (
-                      <div className="relative aspect-[4/3] overflow-hidden">
+                      <div className="relative aspect-square overflow-hidden sm:aspect-[4/3]">
                         <SafeImage src={s.image} alt={s.imageAlt ?? localized(s, lang)} sizes="(max-width: 640px) 100vw, 50vw" />
                       </div>
                     )}
-                    <div className="p-5">
-                      <h4 className="font-heading text-lg leading-snug">{localized(s, lang)}</h4>
-                      <p className="mt-1 text-sm text-clay-dark">
+                    <div className="p-3 sm:p-5">
+                      <h4 className="font-heading text-base leading-snug sm:text-lg">{localized(s, lang)}</h4>
+                      <p className="mt-1 text-xs text-clay-dark sm:text-sm">
                         {s.quantity} · {t.tiffin.perPlate}
                       </p>
                       {s.includes.length > 0 && (
-                        <div className="mt-3">
+                        <div className="mt-2 sm:mt-3">
                           <p className="text-[11px] uppercase tracking-widest text-sage-dark">{t.tiffin.included}</p>
-                          <ul className="mt-1 space-y-0.5 text-sm text-bark/75">
+                          <ul className="mt-1 space-y-0.5 text-xs text-bark/75 sm:text-sm">
                             {s.includes.map((x) => (
                               <li key={x.key}>
                                 {"qty" in x && x.qty ? `${x.qty} × ` : ""}
@@ -126,9 +126,9 @@ export default function Tiffin() {
                         </div>
                       )}
                       {s.optional.length > 0 && (
-                        <div className="mt-3">
+                        <div className="mt-2 sm:mt-3">
                           <p className="text-[11px] uppercase tracking-widest text-sage-dark">{t.tiffin.optional}</p>
-                          <ul className="mt-1 space-y-0.5 text-sm text-bark/75">
+                          <ul className="mt-1 space-y-0.5 text-xs text-bark/75 sm:text-sm">
                             {s.optional.map((x) => (
                               <li key={x.key}>{tr(t.tiffin.items, x.key)}</li>
                             ))}
@@ -138,7 +138,7 @@ export default function Tiffin() {
                       <button
                         type="button"
                         onClick={() => prefillInquiry({ type: "tiffin", items: localized(s, "en") })}
-                        className="mt-4 text-sm font-medium text-clay-dark underline-offset-4 hover:underline"
+                        className="mt-3 text-xs font-medium text-clay-dark underline-offset-4 hover:underline sm:mt-4 sm:text-sm"
                       >
                         {t.sweets.enquire} →
                       </button>

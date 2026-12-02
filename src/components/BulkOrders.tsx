@@ -2,12 +2,12 @@
 
 import { motion } from "framer-motion";
 import { config } from "@/lib/config";
-import { tr } from "@/lib/dictionaries";
+import { localized, localizedText, tr } from "@/lib/dictionaries";
 import { useLang } from "@/lib/i18n";
 import { CheckIcon, DecorativeSquiggle, EventIcon, Reveal, SafeImage, SectionHeading, prefillInquiry } from "./ui";
 
 export default function BulkOrders() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   if (!config.bulkOrders.enabled) return null;
 
   return (
@@ -44,7 +44,7 @@ export default function BulkOrders() {
 
           <div className="mx-auto mt-16 max-w-5xl">
             <SectionHeading eyebrow={t.bulk.menuEyebrow} title={t.bulk.menuTitle} sub={t.bulk.menuSub} />
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
               {config.bulkOrders.menuItems.map((item, i) => (
                 <motion.article
                   key={item.id}
@@ -55,16 +55,16 @@ export default function BulkOrders() {
                   whileHover={{ y: -5 }}
                   className="card group flex flex-col overflow-hidden"
                 >
-                  <div className="relative aspect-[4/3] overflow-hidden">
+                  <div className="relative aspect-square overflow-hidden sm:aspect-[4/3]">
                     <SafeImage src={item.image} alt={item.imageAlt} className="transition-transform duration-700 group-hover:scale-105" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw" />
                   </div>
-                  <div className="flex flex-1 flex-col p-4">
-                    <h3 className="font-heading text-lg">{item.name}</h3>
-                    <p className="mt-1 flex-1 text-sm text-bark/70">{item.description}</p>
+                  <div className="flex flex-1 flex-col p-3 sm:p-4">
+                    <h3 className="font-heading text-base sm:text-lg">{localized(item, lang)}</h3>
+                    <p className="mt-1 flex-1 text-xs text-bark/70 sm:text-sm">{localizedText(item, "description", lang)}</p>
                     <button
                       type="button"
-                      onClick={() => prefillInquiry({ type: "bulk", items: `${t.bulk.prefill}${item.name}` })}
-                      className="mt-4 self-start text-sm font-medium text-clay-dark underline-offset-4 hover:underline"
+                      onClick={() => prefillInquiry({ type: "bulk", items: `${t.bulk.prefill}${localized(item, lang)}` })}
+                      className="mt-3 self-start text-xs font-medium text-clay-dark underline-offset-4 hover:underline sm:mt-4 sm:text-sm"
                     >
                       {t.bulk.menuOrder} →
                     </button>
@@ -72,7 +72,7 @@ export default function BulkOrders() {
                 </motion.article>
               ))}
             </div>
-            <p className="mt-5 text-center text-sm text-bark/70">{config.bulkOrders.pricing}</p>
+            <p className="mt-5 text-center text-sm text-bark/70">{localizedText(config.bulkOrders, "pricing", lang)}</p>
           </div>
 
           <Reveal delay={0.2} className="mt-10 flex flex-col items-center gap-5">

@@ -1,11 +1,13 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import { useEffect, useState } from "react";
 import { config } from "@/lib/config";
 import { useLang } from "@/lib/i18n";
 import type { Lang } from "@/lib/dictionaries";
+import logo from "@/app/logo.svg";
 
 const LANGS: { code: Lang; label: string }[] = [
   { code: "en", label: "EN" },
@@ -75,11 +77,14 @@ export default function Navbar() {
         {t.nav.skip}
       </a>
       <div className="container-x flex h-16 items-center justify-between gap-4 md:h-20">
-        <Link href="/" className="group flex flex-col leading-none" aria-label={config.business.name}>
-          <span className="font-heading text-xl font-semibold md:text-2xl">
-            Nani&apos;s <span className="text-clay transition-colors group-hover:text-clay-dark">Rasoi</span>
+        <Link href="/" className="group flex items-center gap-2 leading-none" aria-label={config.business.name}>
+          <Image src={logo} alt="" width={48} height={48} priority className="h-10 w-10 md:h-12 md:w-12" />
+          <span className="flex flex-col font-heading text-xl font-semibold md:text-2xl">
+            <span>
+              Nani&apos;s <span className="text-clay transition-colors group-hover:text-clay-dark">Rasoi</span>
+            </span>
+            <span className="mt-1 font-hindi text-[11px] font-normal text-bark/60">{config.business.hindiTagline}</span>
           </span>
-          <span className="mt-1 font-hindi text-[11px] text-bark/60">{config.business.hindiTagline}</span>
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">

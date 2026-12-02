@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { DM_Sans, Noto_Sans_Gujarati, Playfair_Display, Tiro_Devanagari_Hindi } from "next/font/google";
+import banner from "./banner.jpeg";
 import "./globals.css";
 import { config } from "@/lib/config";
 import { Providers } from "@/lib/i18n";
@@ -38,8 +39,9 @@ export const metadata: Metadata = {
     siteName: config.business.name,
     title: seoTitle,
     description: seoDescription,
+    images: [{ url: banner.src, width: banner.width, height: banner.height, alt: `${config.business.name} banner` }],
   },
-  twitter: { card: "summary_large_image", title: seoTitle, description: seoDescription },
+  twitter: { card: "summary_large_image", title: seoTitle, description: seoDescription, images: [banner.src] },
   robots: { index: true, follow: true },
 };
 
@@ -56,7 +58,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     name: config.business.name,
     description: config.business.description,
     url,
-    telephone: config.contact.phone,
     servesCuisine: ["Indian", "Gujarati", "Jain", "Vegetarian"],
     address: {
       "@type": "PostalAddress",

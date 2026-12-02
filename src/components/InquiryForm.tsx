@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { config } from "@/lib/config";
+import { localized } from "@/lib/dictionaries";
 import { useLang } from "@/lib/i18n";
 import { waLink } from "@/lib/whatsapp";
 import { SectionHeading, WhatsAppIcon, type PrefillDetail } from "./ui";
@@ -17,6 +18,9 @@ export default function InquiryForm() {
   const formRef = useRef<HTMLFormElement>(null);
   const [type, setType] = useState<FormType>("sweets");
   const [items, setItems] = useState("");
+  const [selectedItemIds, setSelectedItemIds] = useState<string[]>([]);
+  const [area, setArea] = useState("");
+  const [locationStatus, setLocationStatus] = useState<"idle" | "locating" | "success" | "error" | "denied">("idle");
   const [status, setStatus] = useState<Status>("idle");
   const [fieldError, setFieldError] = useState<"" | "name" | "phone">("");
   const [link, setLink] = useState<string | null>(null);
@@ -25,8 +29,13 @@ export default function InquiryForm() {
   useEffect(() => {
     const handler = (e: Event) => {
       const d = (e as CustomEvent<PrefillDetail>).detail;
-      if (d.type) setType(d.type);
-      if (d.items !== undefined) setItems(d.items);
+      if (d.type) {
+        setType(d.type);
+        setItems(d.items ?? "");
+      } else if (d.items !== undefined) {
+        setItems(d.items);
+      }
+      setSelectedItemIds([]);
       setStatus("idle");
     };
     window.addEventListener("prefill-inquiry", handler);
@@ -53,7 +62,7 @@ export default function InquiryForm() {
           name,
           phone,
           type,
-          items,
+          items: [...selectedItemLabels, get("items")].filter(Boolean).join(", "),
           quantity: get("quantity"),
           date: get("date"),
           area: get("area"),
@@ -80,10 +89,44 @@ export default function InquiryForm() {
   function reset() {
     formRef.current?.reset();
     setItems("");
+    setSelectedItemIds([]);
+    setArea("");
+    setLocationStatus("idle");
     setLink(null);
     setStatus("idle");
   }
 
+  function useCurrentLocation() {
+    if (!navigator.geolocation) {
+      setLocationStatus("error");
+      return;
+    }
+
+    setLocationStatus("locating");
+    navigator.geolocation.getCurrentPosition(
+      ({ coords }) => {
+        setArea(`${coords.latitude.toFixed(5)}, ${coords.longitude.toFixed(5)}`);
+        setLocationStatus("success");
+      },
+      (error) => setLocationStatus(error.code === error.PERMISSION_DENIED ? "denied" : "error"),
+      { enableHighAccuracy: false, maximumAge: 60_000, timeout: 10_000 }
+    );
+  }
+
+  const itemOptions =
+    type === "sweets"
+      ? config.products.items.filter((item) => item.available).map((item) => ({ id: item.id, label: localized(item, lang) }))
+      : type === "bulk"
+        ? config.bulkOrders.menuItems.map((item) => ({ id: item.id, label: localized(item, lang) }))
+        : type === "tiffin"
+          ? [
+              ...config.tiffin.foodStyles.map((style) => ({ id: `style:${style}`, label: t.tiffin.styleNames[style] ?? style })),
+              ...config.tiffin.specials.map((item) => ({ id: item.id, label: localized(item, lang) })),
+            ]
+          : [];
+  const selectedItemLabels = itemOptions.filter((option) => selectedItemIds.includes(option.id)).map((option) => option.label);
+  const itemLabel =
+    type === "sweets" ? t.form.sweetsItems : type === "bulk" ? t.form.bulkItems : type === "tiffin" ? t.form.tiffinItems : t.form.otherDetails;
   const directText = t.wa.direct;
 
   return (
@@ -128,7 +171,12 @@ export default function InquiryForm() {
                         key={k}
                         type="button"
                         aria-pressed={type === k}
-                        onClick={() => setType(k)}
+                        onClick={() => {
+                          setType(k);
+                          setItems("");
+                          setSelectedItemIds([]);
+                          setStatus("idle");
+                        }}
                         className={`chip ${type === k ? "!border-clay-dark !bg-clay-dark !text-cream" : ""}`}
                       >
                         {t.form.types[k]}
@@ -150,8 +198,39 @@ export default function InquiryForm() {
                   </label>
                 </div>
 
+                {itemOptions.length > 0 && (
+                  <div className="grid gap-1.5 text-sm font-medium">
+                    <span>{itemLabel}</span>
+                    <details className="group relative">
+                      <summary className="field flex cursor-pointer list-none items-center justify-between">
+                        <span>{selectedItemIds.length ? `${selectedItemIds.length} ${t.form.selected}` : t.form.selectItems}</span>
+                        <span aria-hidden>▾</span>
+                      </summary>
+                      <div className="absolute z-20 mt-1 max-h-56 w-full overflow-y-auto rounded-xl border border-bark/10 bg-cream p-2 shadow-lift">
+                        {itemOptions.map((option) => (
+                          <label key={option.id} className="flex cursor-pointer items-center gap-2 rounded-lg px-2 py-2 font-normal hover:bg-sand/70">
+                            <input
+                              type="checkbox"
+                              checked={selectedItemIds.includes(option.id)}
+                              onChange={() =>
+                                setSelectedItemIds((current) =>
+                                  current.includes(option.id)
+                                    ? current.filter((id) => id !== option.id)
+                                    : [...current, option.id]
+                                )
+                              }
+                              className="accent-clay-dark"
+                            />
+                            {option.label}
+                          </label>
+                        ))}
+                      </div>
+                    </details>
+                  </div>
+                )}
+
                 <label className="grid gap-1.5 text-sm font-medium">
-                  {t.form.items}
+                  {itemOptions.length > 0 ? t.form.otherItems : t.form.otherDetails}
                   <input name="items" value={items} onChange={(e) => setItems(e.target.value)} maxLength={200} className="field" />
                 </label>
 
@@ -164,10 +243,32 @@ export default function InquiryForm() {
                     {t.form.date}
                     <input name="date" type="date" className="field" />
                   </label>
-                  <label className="grid gap-1.5 text-sm font-medium">
-                    {t.form.area}
-                    <input name="area" maxLength={120} className="field" />
-                  </label>
+                  <div className="grid gap-1.5 text-sm font-medium">
+                    <label htmlFor="area">{t.form.area}</label>
+                    <input
+                      id="area"
+                      name="area"
+                      value={area}
+                      onChange={(e) => {
+                        setArea(e.target.value);
+                        setLocationStatus("idle");
+                      }}
+                      maxLength={120}
+                      className="field"
+                    />
+                    <button type="button" onClick={useCurrentLocation} disabled={locationStatus === "locating"} className="justify-self-start text-xs font-medium text-sage-dark underline-offset-4 hover:underline disabled:opacity-60">
+                      {locationStatus === "locating" ? t.form.locating : t.form.currentLocation}
+                    </button>
+                    {locationStatus !== "idle" && locationStatus !== "locating" && (
+                      <span role={locationStatus === "success" ? "status" : "alert"} className={`text-xs font-normal ${locationStatus === "success" ? "text-sage-dark" : "text-red-800"}`}>
+                        {locationStatus === "success"
+                          ? t.form.locationSuccess
+                          : locationStatus === "denied"
+                            ? t.form.locationPermissionDenied
+                            : t.form.locationError}
+                      </span>
+                    )}
+                  </div>
                 </div>
 
                 <label className="grid gap-1.5 text-sm font-medium">

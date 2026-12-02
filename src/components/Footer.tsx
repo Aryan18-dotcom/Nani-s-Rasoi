@@ -1,8 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { config, telHref, telHrefFor } from "@/lib/config";
+import { config } from "@/lib/config";
 import { useLang } from "@/lib/i18n";
+import { waLink } from "@/lib/whatsapp";
+import { WhatsAppIcon } from "./ui";
 
 export default function Footer() {
   const { t } = useLang();
@@ -43,16 +45,9 @@ export default function Footer() {
           <p className="mb-3 text-xs uppercase tracking-[0.2em] text-sage">{t.footer.contact}</p>
           <ul className="space-y-2 text-sm">
             <li>
-              <a href={telHref} className="hover:text-clay">
-                {config.contact.phone}
-              </a>
-            </li>
-            <li>
-              <span className="block text-xs text-cream/60">
-                {config.contact.additionalPhone.name} · {config.contact.additionalPhone.relationship}
-              </span>
-              <a href={telHrefFor(config.contact.additionalPhone.phone)} className="hover:text-clay">
-                {config.contact.additionalPhone.phone}
+              <a href={waLink(config.contact.whatsapp, t.wa.direct)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-clay">
+                <WhatsAppIcon className="h-4 w-4" />
+                {t.footer.whatsapp}
               </a>
             </li>
             {config.contact.email && (

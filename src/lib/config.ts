@@ -20,9 +20,6 @@ export const config = {
 export type Config = typeof config;
 export type Product = (typeof raw.products.items)[number];
 
-export const telHrefFor = (phone: string) => `tel:${phone.replace(/[^\d+]/g, "")}`;
-export const telHref = telHrefFor(config.contact.phone);
-
 export const mapsEmbedUrl = `https://www.google.com/maps?q=${encodeURIComponent(
   `${config.location.area}, ${config.location.city} ${config.location.pincode}`
 )}&output=embed`;

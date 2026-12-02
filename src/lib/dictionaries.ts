@@ -32,6 +32,9 @@ export const en = {
     sub: "Available in 250 g, 500 g and 1 kg packs.",
     all: "All",
     askPrice: "Ask price",
+    priceRequest: "Namaste! Please share the price for",
+    packSizesLabel: "Pack sizes and prices",
+    packSizes: { "250g": "250 g", "500g": "500 g", "1kg": "1 kg" },
     order: "Order on WhatsApp",
     enquire: "Add to enquiry",
     pricesNote: "Prices are fixed per pack size. Message us for today's rates.",
@@ -108,9 +111,21 @@ export const en = {
     type: "What is this about?",
     types: { sweets: "Sweets", bulk: "Bulk / Function", tiffin: "Tiffin", other: "Other" } as Record<string, string>,
     items: "Which sweets / rasoi style?",
+    sweetsItems: "Select sweets",
+    bulkItems: "Select dishes",
+    tiffinItems: "Select a tiffin style or special",
+    selectItems: "Choose one or more",
+    selected: "selected",
+    otherItems: "Other items or details (optional)",
+    otherDetails: "What would you like to ask about?",
     quantity: "Quantity / number of days",
     date: "Needed on (date)",
     area: "Your area (for delivery)",
+    currentLocation: "Use current location",
+    locating: "Getting your location...",
+    locationSuccess: "Current location added.",
+    locationError: "Unable to get your location. Check location permission and try again.",
+    locationPermissionDenied: "Location access is blocked. Allow it in your browser's site settings, then try again.",
     message: "Anything else?",
     send: "Send enquiry",
     sending: "Sending...",
@@ -136,6 +151,7 @@ export const en = {
     terms: "Terms & Conditions",
     deliveryPolicy: "Delivery Policy",
     refund: "Cancellation & Refund",
+    whatsapp: "Message us on WhatsApp",
     rights: "All rights reserved.",
     fssai: "FSSAI Lic. No.",
   },
@@ -178,6 +194,9 @@ export const hi: Dict = {
     sub: "250 ग्राम, 500 ग्राम और 1 किलो पैक में उपलब्ध।",
     all: "सभी",
     askPrice: "भाव पूछें",
+    priceRequest: "नमस्ते! कृपया इसका भाव बताएं:",
+    packSizesLabel: "पैक का आकार और कीमत",
+    packSizes: { "250g": "250 ग्राम", "500g": "500 ग्राम", "1kg": "1 किलो" },
     order: "व्हाट्सऐप पर ऑर्डर करें",
     enquire: "पूछताछ में जोड़ें",
     pricesNote: "हर पैक साइज़ का भाव तय है। आज का भाव जानने के लिए संदेश करें।",
@@ -254,9 +273,21 @@ export const hi: Dict = {
     type: "किस बारे में?",
     types: { sweets: "मिठाई", bulk: "बल्क / समारोह", tiffin: "टिफ़िन", other: "अन्य" },
     items: "कौन सी मिठाई / रसोई?",
+    sweetsItems: "मिठाइयाँ चुनें",
+    bulkItems: "व्यंजन चुनें",
+    tiffinItems: "टिफ़िन शैली या विशेष व्यंजन चुनें",
+    selectItems: "एक या अधिक चुनें",
+    selected: "चयनित",
+    otherItems: "अन्य चीज़ें या जानकारी (वैकल्पिक)",
+    otherDetails: "आप किस बारे में पूछना चाहते हैं?",
     quantity: "मात्रा / दिनों की संख्या",
     date: "कब चाहिए (तारीख़)",
     area: "आपका इलाक़ा (डिलीवरी के लिए)",
+    currentLocation: "वर्तमान लोकेशन इस्तेमाल करें",
+    locating: "आपकी लोकेशन प्राप्त हो रही है...",
+    locationSuccess: "वर्तमान लोकेशन जोड़ दी गई है।",
+    locationError: "लोकेशन नहीं मिल सकी। लोकेशन की अनुमति जाँचकर फिर कोशिश करें।",
+    locationPermissionDenied: "लोकेशन की अनुमति बंद है। अपने ब्राउज़र की साइट सेटिंग में अनुमति दें, फिर दोबारा कोशिश करें।",
     message: "कुछ और?",
     send: "पूछताछ भेजें",
     sending: "भेज रहे हैं...",
@@ -282,6 +313,7 @@ export const hi: Dict = {
     terms: "नियम और शर्तें",
     deliveryPolicy: "डिलीवरी नीति",
     refund: "रद्दीकरण और रिफ़ंड",
+    whatsapp: "व्हाट्सऐप पर संदेश करें",
     rights: "सर्वाधिकार सुरक्षित।",
     fssai: "FSSAI लाइसेंस नं.",
   },
@@ -322,6 +354,9 @@ export const gu: Dict = {
     sub: "250 ગ્રામ, 500 ગ્રામ અને 1 કિલો પેકમાં ઉપલબ્ધ.",
     all: "બધા",
     askPrice: "ભાવ પૂછો",
+    priceRequest: "નમસ્તે! કૃપા કરીને આનો ભાવ જણાવશો:",
+    packSizesLabel: "પેકનું માપ અને ભાવ",
+    packSizes: { "250g": "250 ગ્રામ", "500g": "500 ગ્રામ", "1kg": "1 કિલો" },
     order: "વોટ્સએપ પર ઓર્ડર કરો",
     enquire: "પૂછપરછમાં ઉમેરો",
     pricesNote: "દરેક પેક સાઈઝનો ભાવ નક્કી છે. આજનો ભાવ જાણવા મેસેજ કરો.",
@@ -398,9 +433,21 @@ export const gu: Dict = {
     type: "શેના વિશે?",
     types: { sweets: "મીઠાઈ", bulk: "બલ્ક / પ્રસંગ", tiffin: "ટિફિન", other: "અન્ય" },
     items: "કઈ મીઠાઈ / રસોઈ?",
+    sweetsItems: "મીઠાઈઓ પસંદ કરો",
+    bulkItems: "વાનગીઓ પસંદ કરો",
+    tiffinItems: "ટિફિનની રસોઈ અથવા ખાસ વાનગી પસંદ કરો",
+    selectItems: "એક અથવા વધુ પસંદ કરો",
+    selected: "પસંદ કરેલ",
+    otherItems: "બીજી વસ્તુઓ અથવા વિગતો (વૈકલ્પિક)",
+    otherDetails: "તમે શેના વિશે પૂછવા માંગો છો?",
     quantity: "જથ્થો / દિવસોની સંખ્યા",
     date: "ક્યારે જોઈએ (તારીખ)",
     area: "તમારો વિસ્તાર (ડિલિવરી માટે)",
+    currentLocation: "હાલનું લોકેશન વાપરો",
+    locating: "તમારું લોકેશન મેળવી રહ્યા છીએ...",
+    locationSuccess: "હાલનું લોકેશન ઉમેર્યું.",
+    locationError: "લોકેશન મેળવી શકાયું નથી. લોકેશનની પરવાનગી તપાસીને ફરી પ્રયાસ કરો.",
+    locationPermissionDenied: "લોકેશનની પરવાનગી બંધ છે. તમારા બ્રાઉઝરની સાઇટ સેટિંગમાં પરવાનગી આપો, પછી ફરી પ્રયાસ કરો.",
     message: "બીજું કંઈ?",
     send: "પૂછપરછ મોકલો",
     sending: "મોકલી રહ્યા છીએ...",
@@ -426,6 +473,7 @@ export const gu: Dict = {
     terms: "નિયમો અને શરતો",
     deliveryPolicy: "ડિલિવરી નીતિ",
     refund: "રદ અને રિફંડ",
+    whatsapp: "વોટ્સએપ પર મેસેજ કરો",
     rights: "સર્વાધિકાર સુરક્ષિત.",
     fssai: "FSSAI લાઇસન્સ નં.",
   },
@@ -441,8 +489,27 @@ export const tr = (map: Record<string, string>, key: string) => map[key] ?? key;
 export const qty = (q: string, t: Dict) =>
   q.replace(/servings?/i, t.units.serving).replace(/pieces?/i, t.units.piece);
 
-export function localized<T extends { name: string; name_hi?: string; name_gu?: string }>(item: T, lang: Lang) {
-  if (lang === "hi" && item.name_hi) return item.name_hi;
-  if (lang === "gu" && item.name_gu) return item.name_gu;
-  return item.name;
+type LocalizedStrings = {
+  name?: string;
+  name_hi?: string;
+  name_gu?: string;
+  description?: string;
+  description_hi?: string;
+  description_gu?: string;
+  pricing?: string;
+  pricing_hi?: string;
+  pricing_gu?: string;
+};
+
+export function localizedText(item: LocalizedStrings, field: "name" | "description" | "pricing", lang: Lang) {
+  const keys: Record<Lang, keyof LocalizedStrings> = {
+    en: field,
+    hi: `${field}_hi`,
+    gu: `${field}_gu`,
+  };
+  return item[keys[lang]] ?? item[field] ?? "";
+}
+
+export function localized<T extends LocalizedStrings & { name: string }>(item: T, lang: Lang) {
+  return localizedText(item, "name", lang);
 }
