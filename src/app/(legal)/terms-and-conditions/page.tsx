@@ -2,7 +2,11 @@ import type { Metadata } from "next";
 import LegalPage from "@/components/LegalPage";
 import { config } from "@/lib/config";
 
-export const metadata: Metadata = { title: "Terms & Conditions", alternates: { canonical: "/terms-and-conditions" } };
+export const metadata: Metadata = {
+  title: "Terms & Conditions",
+  description: "Read the ordering, pricing, allergen, and website-use terms for Nani's Rasoi homemade sweets and tiffin.",
+  alternates: { canonical: "/terms-and-conditions" },
+};
 
 export default function Page() {
   const n = config.business.name;

@@ -2,7 +2,11 @@ import type { Metadata } from "next";
 import LegalPage from "@/components/LegalPage";
 import { config } from "@/lib/config";
 
-export const metadata: Metadata = { title: "Privacy Policy", alternates: { canonical: "/privacy-policy" } };
+export const metadata: Metadata = {
+  title: "Privacy Policy",
+  description: "Learn how Nani's Rasoi collects, uses, and protects information submitted through its website.",
+  alternates: { canonical: "/privacy-policy" },
+};
 
 export default function Page() {
   const n = config.business.name;

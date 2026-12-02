@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { DM_Sans, Noto_Sans_Gujarati, Playfair_Display, Tiro_Devanagari_Hindi } from "next/font/google";
 import banner from "./banner.jpeg";
+import logo from "./logo.svg";
 import "./globals.css";
 import { config } from "@/lib/config";
 import { Providers } from "@/lib/i18n";
@@ -15,23 +16,16 @@ const hindi = Tiro_Devanagari_Hindi({ subsets: ["devanagari", "latin"], weight: 
 const gujarati = Noto_Sans_Gujarati({ subsets: ["gujarati"], variable: "--font-gujarati", display: "swap" });
 
 const { seoTitle, seoDescription, url } = config.website;
+const googleSiteVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
 
 export const metadata: Metadata = {
   metadataBase: new URL(url),
   title: { default: seoTitle, template: `%s | ${config.business.name}` },
   description: seoDescription,
   applicationName: config.business.name,
-  keywords: [
-    "homemade besan ladoo Mumbai",
-    "Jain sweets Mulund",
-    "homemade tiffin service Mulund West",
-    "Gujarati tiffin Mumbai",
-    "Jain tiffin Mumbai",
-    "wedding sweets bulk order Mumbai",
-    "Nani's Rasoi",
-  ],
   authors: [{ name: config.business.owner }],
   alternates: { canonical: "/" },
+  verification: googleSiteVerification ? { google: googleSiteVerification } : undefined,
   openGraph: {
     type: "website",
     locale: "en_IN",
@@ -52,23 +46,35 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  const sameAs = [
+    config.contact.instagram ? `https://www.instagram.com/${config.contact.instagram}/` : null,
+    config.socialLinks.facebook || null,
+  ].filter((profile): profile is string => Boolean(profile));
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "FoodEstablishment",
+    "@id": new URL("#business", url).toString(),
     name: config.business.name,
     description: config.business.description,
     url,
+    image: [new URL(banner.src, url).toString(), new URL(config.images.hero, url).toString()],
+    logo: new URL(logo.src, url).toString(),
     servesCuisine: ["Indian", "Gujarati", "Jain", "Vegetarian"],
     address: {
       "@type": "PostalAddress",
-      addressLocality: `${config.location.area}, ${config.location.city}`,
+      addressLocality: config.location.city,
       addressRegion: config.location.state,
       postalCode: config.location.pincode,
       addressCountry: "IN",
     },
-    areaServed: `${config.location.area}, ${config.location.city}`,
+    areaServed: [
+      { "@type": "Place", name: config.location.area },
+      { "@type": "City", name: config.location.city },
+    ],
     founder: { "@type": "Person", name: config.business.owner },
-    ...(config.contact.instagram ? { sameAs: [`https://instagram.com/${config.contact.instagram}`] } : {}),
+    ...(config.contact.email ? { email: config.contact.email } : {}),
+    ...(sameAs.length ? { sameAs } : {}),
   };
 
   return (

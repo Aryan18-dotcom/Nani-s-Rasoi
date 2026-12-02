@@ -2,7 +2,11 @@ import type { Metadata } from "next";
 import LegalPage from "@/components/LegalPage";
 import { config } from "@/lib/config";
 
-export const metadata: Metadata = { title: "Delivery Policy", alternates: { canonical: "/delivery-policy" } };
+export const metadata: Metadata = {
+  title: "Delivery Policy",
+  description: "Review delivery areas, distance-based charges, and pickup options for Nani's Rasoi orders in Mulund West and Mumbai.",
+  alternates: { canonical: "/delivery-policy" },
+};
 
 export default function Page() {
   const km = config.delivery.sweets.freeWithinKm;

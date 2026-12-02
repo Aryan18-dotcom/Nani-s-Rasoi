@@ -2,7 +2,11 @@ import type { Metadata } from "next";
 import LegalPage from "@/components/LegalPage";
 import { config } from "@/lib/config";
 
-export const metadata: Metadata = { title: "Cancellation & Refund Policy", alternates: { canonical: "/refund-cancellation-policy" } };
+export const metadata: Metadata = {
+  title: "Cancellation & Refund Policy",
+  description: "Find Nani's Rasoi's cancellation, replacement, and refund terms for sweets, bulk orders, and tiffin.",
+  alternates: { canonical: "/refund-cancellation-policy" },
+};
 
 export default function Page() {
   return (
