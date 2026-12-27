@@ -22,6 +22,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(url),
   title: { default: seoTitle, template: `%s | ${config.business.name}` },
   description: seoDescription,
+  icons: { icon: "/favicon.ico" },
   keywords: [
     "homemade besan ladoo Mulund West",
     "besan ladoo Mumbai",
